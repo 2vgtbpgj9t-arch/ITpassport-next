@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITパスポートを取得するまで続き</title>
+  <style>
+    :root {
+      --bg-page: #eef2f7;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.85;
+      color: var(--text-main);
+      background: linear-gradient(180deg, #e2e8f0 0%, var(--bg-page) 240px, var(--bg-page) 100%);
+      margin: 0;
+      padding: 36px 18px 64px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      padding: 44px 42px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+      margin: 0 0 24px;
+      padding: 0 0 16px 16px;
+      border-left: 5px solid var(--accent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 36px 0 16px;
+      padding: 10px 14px;
+      background-color: var(--bg-subtle);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+    }
+
+    p {
+      margin: 14px 0;
+    }
+
+    ul {
+      padding: 16px 20px 16px 36px;
+      margin: 14px 0 18px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 34px 0;
+    }
+
+    .quote-prev {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid #94a3b8;
+      padding: 14px 18px;
+      margin: 18px 0;
+      color: var(--text-muted);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.96rem;
+    }
+
+    /* 体験談ボックス */
+    .exp-box {
+      background-color: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #f59e0b;
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      margin: 20px 0;
+    }
+
+    /* 2カラム比較カード（出題パターン用） */
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 16px 0 22px;
+    }
+
+    .pattern-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .pattern-card span {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    /* 蛍光ペン風アンダーライン */
+    .marker {
+      background: linear-gradient(transparent 60%, #dbeafe 60%);
+      font-weight: 700;
+    }
+
+    /* インタラクティブ予想問題ボックスのスタイル */
+    .quiz-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 24px;
+      margin: 26px 0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .quiz-title {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .quiz-question {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      line-height: 1.65;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-btn {
+      text-align: left;
+      background-color: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.96rem;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      color: var(--text-main);
+    }
+
+    .quiz-btn:hover {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.1);
+    }
+
+    .quiz-btn:active {
+      transform: translateY(0);
+    }
+
+    .quiz-btn.selected-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 700;
+    }
+
+    .quiz-btn.selected-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .quiz-result {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .quiz-result.correct {
+      background-color: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .quiz-result.wrong {
+      background-color: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    .quiz-explanation {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(15, 23, 42, 0.15);
+      color: var(--text-main);
+      font-weight: normal;
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+
+    .cheer-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-top: 18px;
+    }
+
+    .cheer-box p:first-child {
+      margin-top: 0;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .cheer-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 16px 12px 40px;
+      }
+      .container {
+        padding: 24px 18px;
+        border-radius: 12px;
+      }
+      h1 {
+        font-size: 1.45rem;
+      }
+      h2 {
+        font-size: 1.15rem;
+      }
+      .pattern-grid {
+        grid-template-columns: 1fr;
+      }
+      .quiz-box {
+        padding: 18px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>ITパスポートを取得するまで続き</h1>
+
+    <p>これは前回話さなかったことと、それ以外に何か付け足したいことを記したものです。多分試験の1〜2週間前に送ることになるのかな？というかもう知ってる可能性も全然あるよね？まいっか。</p>
+    <p>あとはー、えっとまずですね、<span class="marker">ここまで努力できてる時点ですごいので、この先も頑張っていきましょう！！</span></p>
+
+    <hr>
+
+    <h2>1. 前回話さなかったこと</h2>
+    <p>前回こんなことを言いました。</p>
+    <div class="quote-prev">
+      <strong>6. その他</strong><br>
+      試験の数日前から始める勉強が一つありますが、一旦まだ話さないでおきます。
+    </div>
+    <p>これですね。最初はこれを話そうと思います。</p>
+
+    <p>まず、試験数日前から始める勉強ってのが何かというと<span class="marker">「新出用語の暗記」</span>です。理由は、本番では新出用語の問題が一定数は出てくるからですね。</p>
+
+    <p>「じゃあ最初っから勉強すればよかったじゃん」ってなると思いますが、私としては今ぐらいがちょうど良いんじゃあないかなーとは思います。暗記なので勉強し始めから取り入れるとアウトプットの邪魔にならない？って考えられるのでねー。</p>
+
+    <p>一定数って言っても5〜10問ぐらいだった気が？そのために最初っからインプットも取り入れるとなると、あまりアウトプットに重点を置けないんじゃないかなっていうのがありますね。</p>
+
+    <div class="exp-box">
+      <p style="margin-top: 0;">実際私が勉強していた時に「新出用語の問題が出るからその勉強はしといた方がいい」というのや、「出ても数問とかだから試験の直前か数日前からインプットすれば大体解ける」といった意見を見て取り入れたんですよね。</p>
+      <p style="margin-bottom: 0;">それで受けた時に、<strong>「ここ進研ゼミで習ったところだ！（訳：この用語新しいやつじゃん！）」</strong>とか<strong>「あ、これさっき覚えたなー」</strong>っていうのが結構あったんですよね。そういう経験があったので共有させていただこうかなと思いました。</p>
+    </div>
+
+    <p>じゃあ新出用語の問題ってどんな感じで出るの？っていうと、以下の二つに分かれてるものが大半ですね。</p>
+
+    <div class="pattern-grid">
+      <div class="pattern-card">
+        <span>パターン①</span>
+        単語の意味を問う問題
+      </div>
+      <div class="pattern-card">
+        <span>パターン②</span>
+        用語を問う問題
+      </div>
+    </div>
+
+    <p>一個例題出します。</p>
+
+    <!-- DOM操作による予想問題ボックス -->
+    <div class="quiz-box" id="quiz1">
+      <span class="quiz-title">【例題・予想問題】選択肢をクリックして解答してみよう！</span>
+      <div class="quiz-question">
+        中小受託取引適正化法（取適法）の目的として、最も適切なものはどれか。
+      </div>
+      <div class="quiz-options">
+        <button class="quiz-btn" onclick="checkAnswer(1, this)">1. 企業の営業秘密の不正取得や模倣品の販売を規制すること</button>
+        <button class="quiz-btn" onclick="checkAnswer(2, this)">2. 事業者間の価格転嫁及び取引の適正化を図ること</button>
+        <button class="quiz-btn" onclick="checkAnswer(3, this)">3. ソフトウェアやデータベースなどの創作物の権利を保護すること</button>
+        <button class="quiz-btn" onclick="checkAnswer(4, this)">4. インターネット上の誹謗中傷に対する発信者情報の開示手続を定めること</button>
+      </div>
+      <div class="quiz-result" id="quiz1-result"></div>
+    </div>
+
+    <p>こんな感じですねー。ちなみにこれは<span class="marker">最新シラバス6.5</span>で追加された用語です。</p>
+
+    <p>で、新出用語って具体的に範囲どっからどこまでなの？っていうと、ざっくり<span class="marker">6.2〜6.5あたり</span>になると思います。<br>
+    「最新シラバス用語集」とか「最新シラバス予想問題」とかって調べると範囲が6.2〜6.5のところが多かったので、勉強する時も大体この範囲の中の用語を覚えればいいかなー。</p>
+
+    <p>ここは暗記なので、一つ一つをじっくり読んで覚えるってよりかは、数十個を見て段々と覚えていくのが効率的だとは思います。</p>
+
+    <p>また、数日前から始めるって言ってますけど、1〜2週間前から始めても別にいけないわけではないですので、そこはもう自分の能力を過信するしかないと思います。<br>
+    自分が暗記とか得意なら数日前からでも全然いいと思うし、苦手寄りなら1〜2週間前から始めるってのもいいんじゃないかなと。<br>
+    そこは私では決められないので自分で判断してください。これが一応前回話さなかったことですね。</p>
+
+    <div class="quote-prev" style="border-left-color: #2563eb; background-color: #f8fafc; color: #1e293b;">
+      <strong>付け足し：</strong>アウトプットがまだそんなできていないって言う状態であればそっちを優先してください。アウトプットもままならない状態で新出用語のインプットをするとごっちゃになるので、<strong>合格点を超えられるぐらいかな？</strong>になったら新出用語のインプットをし始めていいとは思いますねー。<br><br>
+      時間に余裕がなかったらアウトプットとインプットを同時並行で進めるって言うのは一つの手ではありますが、その場合、<strong>重視すべきなのはアウトプットの方</strong>なのでそっちに時間を割くようにしましょう。
+    </div>
+
+    <hr>
+
+    <h2>2. 英語の「略語（アルファベット3〜4文字）」の攻略法</h2>
+    <p>勉強しててよく3、4文字の略語が出るじゃないですか。<strong>SCM、DNS、SLA</strong> 等々。私も勉強しててどれがどういう意味なのかごちゃごちゃになったことがあったので、それを改善する方法をここで話そうと思います。</p>
+
+    <p>攻略法としては、<span class="marker">「元の英単語の頭文字」を意識する</span>と一気に思い出しやすくなります。</p>
+    <ul>
+      <li>例えば <strong>SCM</strong> は <strong>S</strong>upply <strong>C</strong>hain <strong>M</strong>anagement（サプライチェーン・マネジメント）の略なので、「<strong>M</strong> がついていたら Management（管理）って意味になるのかなー」とか、「<strong>S</strong> がついていたら Supply なのかなー」とか。</li>
+      <li>他にも「<strong>S</strong> は Service や Security になることが多いよなー」というふうに自分で考察して覚えていくと覚えやすいかも？</li>
+    </ul>
+    <p>でも略語全部にこの攻略法を使うのはちょっと時間がかかるので、覚えられるものから覚えていきましょう！</p>
+
+    <hr>
+
+    <h2>3. 最後に</h2>
+    <div class="cheer-box">
+      <p>あとは頑張れ！！！それしか言えん！！！</p>
+      <p>ここまで努力できてる時点で私よりもすごい！！！これからもね、共々がんばっていきましょう！！！</p>
+    </div>
+  </div>
+
+  <script>
+    function checkAnswer(selectedOption, btnElement) {
+      const correctOption = 2;
+      const resultBox = document.getElementById('quiz1-result');
+      const allButtons = document.querySelectorAll('#quiz1 .quiz-btn');
+
+      // ボタンの選択状態をリセット
+      allButtons.forEach(btn => {
+        btn.classList.remove('selected-correct', 'selected-wrong');
+      });
+
+      resultBox.style.display = 'block';
+
+      const explanationHTML = `
+        <div class="quiz-explanation">
+          <strong>【解説】</strong><br>
+          <strong>中小受託取引適正化法（取適法）</strong>は、従来の「下請法」の枠組みを見直し、発注側（大企業など）と受注側（中小企業など）が対等な立場で取引できるようにするための法律です。<br>
+          原材料費や人件費が上がっているにもかかわらず、発注側が不当に安い代金を押し付けたり（買いたたき）、値上げ交渉に応じなかったりするのを防ぎ、<strong>適正な価格転嫁と公正な取引環境</strong>を守ることを目的としています。<br><br>
+          <span style="font-size: 0.9em; color: #475569;">
+            ※ちなみに、1は「不正競争防止法」、3は「著作権法」、4は「プロバイダ責任制限法（情報流通プラットフォーム対処法）」に関する記述なので誤りです。
+          </span>
+        </div>
+      `;
+
+      if (selectedOption === correctOption) {
+        btnElement.classList.add('selected-correct');
+        resultBox.className = 'quiz-result correct';
+        resultBox.innerHTML = `<strong>⭕ 正解！（答え：2）</strong>` + explanationHTML;
+      } else {
+        btnElement.classList.add('selected-wrong');
+        allButtons[correctOption - 1].classList.add('selected-correct');
+        resultBox.className = 'quiz-result wrong';
+        resultBox.innerHTML = `<strong>❌ 不正解…（正解は 2 です）</strong>` + explanationHTML;
+      }
+    }
+  </script>
+
+</body>
+</html>
